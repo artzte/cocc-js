@@ -243,8 +243,15 @@ async function debugChallenge() {
   }
 }
 
-console.log(
-  'Week 11 demos loaded. Run one at a time: eventLoopDemo(), promiseStatesDemo(),',
-  "asyncAwaitDemo(), statusCodesDemo(), chainedDemo(), awaitedDemo(), searchDemo('Bend'),",
-  'debugChallenge()',
-)
+async function runAllDemos() {
+  eventLoopDemo()
+  promiseStatesDemo()
+  await asyncAwaitDemo()
+  await statusCodesDemo()
+  await chainedDemo()
+  await awaitedDemo()
+  await searchDemo('Bend')
+  await debugChallenge()
+}
+
+runAllDemos()
