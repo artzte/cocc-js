@@ -77,6 +77,17 @@ To preview the page without uploading it:
 node infra/scripts/roster.mjs infra/students.local.json render-index infra/site/index.html > /tmp/index.html
 ```
 
+## README pages
+
+The deploy workflow publishes each student's `projects/final/README.md` as `/<slug>/readme.html`
+every time it deploys, and the directory page links every project's README. There's no need to
+redeploy the directory page when students push.
+
+A student's repo only publishes a README once it has the current
+`.github/workflows/deploy-final.yml` and `scripts/render-readme.mjs` from the course template. Until
+then, their README link shows S3's AccessDenied page, because the bucket is private and a missing
+file looks the same as a forbidden one.
+
 ## Rotating a key
 
 ```bash

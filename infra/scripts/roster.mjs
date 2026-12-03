@@ -10,6 +10,9 @@
 //   node roster.mjs <roster.json> get <slug> <field>
 //   node roster.mjs <roster.json> render-index <template.html>
 //
+// render-index links every project's README page (/<slug>/readme.html). A student who hasn't
+// deployed one yet gets S3's AccessDenied page there instead.
+//
 // Roster format (see infra/students.example.json):
 //   [{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-js", "title": "Weather Dashboard" }]
 
@@ -115,6 +118,7 @@ function renderIndex(roster, templatePath) {
         `    <span class="project-title">${escapeHtml(student.title)}</span>`,
         `    <code class="project-slug">/${student.slug}</code>`,
         '  </a>',
+        `  <a class="readme-link" href="/${student.slug}/readme.html">README</a>`,
         '</li>',
       ]
         .map((line) => indent + line)

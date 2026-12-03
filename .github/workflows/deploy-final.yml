@@ -84,6 +84,18 @@ jobs:
         working-directory: projects/final
         run: npx vite build --base="/${{ steps.slug.outputs.student_slug }}/"
 
+      # Publishes projects/final/README.md as readme.html next to the app, so the class directory
+      # can link to it. A problem here never blocks the app deployment.
+      - name: Render README page
+        if: steps.check_final.outputs.exists == 'true' && hashFiles('scripts/render-readme.mjs') != ''
+        continue-on-error: true
+        env:
+          README_TOOLS: ${{ runner.temp }}/readme-tools
+        run: |
+          npm install --prefix "$README_TOOLS" --no-save --no-package-lock --no-audit --no-fund \
+            marked@15 marked-gfm-heading-id@4
+          node scripts/render-readme.mjs projects/final projects/final/dist
+
       - name: Configure AWS credentials
         if: steps.check_final.outputs.exists == 'true'
         uses: aws-actions/configure-aws-credentials@v4

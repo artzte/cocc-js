@@ -90,6 +90,10 @@ Your submitted application in `projects/final/` must meet all of the following:
       changed your design from Milestones 1 and 2, add a short note explaining what changed (see the
       note at the top of the [V&A Art Browser README](../../examples/final-project/README.md) for an
       example).
+    - The deployment workflow publishes your README at
+      `https://d2zap10oyizxcd.cloudfront.net/<your-last-name>/readme.html`, and the
+      [class directory](https://d2zap10oyizxcd.cloudfront.net/) links to it, so your classmates can
+      read about what you built.
 
 ---
 
@@ -121,12 +125,21 @@ Before opening your Pull Request, walk through these quick checks:
 
 ### Steps to Complete & Submit
 
-1. **Make sure your branch is up to date with `main`**:
-   - If you're working on a final project branch (such as `final` or `final-project`), make sure it
-     has the latest commits from `main` (including `.github/workflows/deploy-final.yml`):
+1. **Pull the latest course template and make sure your branch is up to date with `main`**:
+   - The template has an updated `.github/workflows/deploy-final.yml` and a new
+     `scripts/render-readme.mjs`, which publish your README with your app. Pull them onto `main` the
+     same way you did in Week 9:
      ```bash
      git checkout main
      git pull origin main
+     git fetch template
+     git checkout template/main -- :/
+     git commit -m "updates from course template"
+     git push origin main
+     ```
+   - If you're working on a final project branch (such as `final` or `final-project`), merge `main`
+     into it:
+     ```bash
      git checkout <your-final-branch>
      git merge main
      ```
