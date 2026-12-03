@@ -106,6 +106,8 @@
       }
 
       .project-list li {
+        display: flex;
+        align-items: center;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 0.5rem;
@@ -120,6 +122,7 @@
       }
 
       .project-link {
+        flex: 1;
         display: flex;
         align-items: baseline;
         justify-content: space-between;
@@ -139,6 +142,20 @@
           ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 0.875rem;
         color: var(--muted);
+      }
+
+      .readme-link {
+        padding: 1rem 1.25rem;
+        border-left: 1px solid var(--border);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .readme-link:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
       }
 
       footer {
@@ -167,7 +184,8 @@
       <h2>Final Project Sites</h2>
       <!--
         Template: deploy-root-index.sh replaces the PROJECTS marker below with one
-        entry per student from infra/students.local.json, sorted by slug.
+        entry per student from infra/students.local.json, sorted by slug. Entries
+        get a README link when the student's deployed readme.html exists.
       -->
       <ul class="project-list">
         <!-- PROJECTS -->

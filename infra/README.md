@@ -112,6 +112,12 @@ your token is in place, your project deploys in two ways:
 When all checks pass, the workflow builds your project with `vite build --base="/<your-last-name>/"`
 and uploads `projects/final/dist/` to your folder in the S3 bucket.
 
+The workflow also turns your `projects/final/README.md` into a web page at
+`https://d2zap10oyizxcd.cloudfront.net/<your-last-name>/readme.html`, and the
+[class directory](https://d2zap10oyizxcd.cloudfront.net/) links to it next to your app. Images and
+files that your README links to inside `projects/final` (such as a photographed wireframe) are
+published with it. If something goes wrong rendering the README, your app still deploys.
+
 ## Client-Side Routing in a Single-Page Application (SPA)
 
 In Week 10, we will discuss Single-Page Application (SPA) client-side routing and
@@ -159,6 +165,8 @@ in the repo:
 - [`infra/scripts/issue-student-token.sh`](scripts/issue-student-token.sh) — the script I run to
   create each student's AWS IAM user with an inline security policy restricting uploads to that
   student's `s3://.../<slug>/*` folder.
+- [`scripts/render-readme.mjs`](../scripts/render-readme.mjs) — the script the workflow runs to turn
+  your README into `readme.html`.
 - [`infra/site/index.html`](site/index.html) and
   [`infra/scripts/deploy-root-index.sh`](scripts/deploy-root-index.sh) — the template and script for
   the root directory page at `https://d2zap10oyizxcd.cloudfront.net/`, which lists each final

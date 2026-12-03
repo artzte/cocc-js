@@ -8,7 +8,10 @@
 //   node roster.mjs <roster.json> validate
 //   node roster.mjs <roster.json> slugs
 //   node roster.mjs <roster.json> get <slug> <field>
-//   node roster.mjs <roster.json> render-index <template.html>
+//   node roster.mjs <roster.json> render-index <template.html> [<slug-with-readme> ...]
+//
+// render-index links each project's README page (/<slug>/readme.html) only for the slugs listed
+// after the template, so the directory never links to a README that hasn't been deployed.
 //
 // Roster format (see infra/students.example.json):
 //   [{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-js", "title": "Weather Dashboard" }]
@@ -96,7 +99,7 @@ function escapeHtml(text) {
     .replaceAll("'", '&#39;')
 }
 
-function renderIndex(roster, templatePath) {
+function renderIndex(roster, templatePath, readmeSlugs) {
   const template = readFileSync(templatePath, 'utf8')
   const markerLine = template
     .split('\n')
@@ -115,6 +118,11 @@ function renderIndex(roster, templatePath) {
         `    <span class="project-title">${escapeHtml(student.title)}</span>`,
         `    <code class="project-slug">/${student.slug}</code>`,
         '  </a>',
+        ...(readmeSlugs.has(student.slug)
+          ? [
+              `  <a class="readme-link" href="/${student.slug}/readme.html">README</a>`,
+            ]
+          : []),
         '</li>',
       ]
         .map((line) => indent + line)
@@ -162,7 +170,7 @@ switch (command) {
     if (!args[0]) {
       fail('render-index requires a template path.')
     }
-    process.stdout.write(renderIndex(roster, args[0]))
+    process.stdout.write(renderIndex(roster, args[0], new Set(args.slice(1))))
     break
   default:
     fail(`Unknown command '${command}'.`)

@@ -3,7 +3,8 @@
 # Render the root directory page from the infra/site/index.html template and the
 # git-ignored student roster (infra/students.local.json), upload it to the root of
 # the CIS 133JS student hosting S3 bucket (s3://<bucket>/index.html), and invalidate
-# CloudFront for / and /index.html.
+# CloudFront for / and /index.html. A project gets a README link when its
+# <slug>/readme.html (published by the deploy workflow) is in the bucket.
 #
 # The rendered page lists student slugs, so it is written to a temporary file and
 # never saved in the repository.
@@ -95,9 +96,7 @@ fi
 INDEX_FILE="$(mktemp "${TMPDIR:-/tmp}/cis133js-root-index.XXXXXX")"
 trap 'rm -f "$INDEX_FILE"' EXIT
 
-echo "==> Rendering root index from roster '$ROSTER_FILE'..."
 node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" validate
-node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" render-index "$TEMPLATE_FILE" >"$INDEX_FILE"
 PROJECT_SLUGS="$(node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" slugs | tr '\n' ' ')"
 
 echo "==> Querying CloudFormation stack '$STACK_NAME' (profile: $AWS_PROFILE)..."
@@ -122,6 +121,24 @@ BUCKET_NAME="$(get_output BucketName)"
 DISTRIBUTION_ID="$(get_output DistributionId)"
 BASE_URL="$(get_output BaseUrl)"
 
+# Link a project's README page only if the deploy workflow has published one
+echo "==> Checking which projects have a deployed readme.html..."
+README_SLUGS=()
+for slug in $PROJECT_SLUGS; do
+  if aws s3api head-object \
+    --bucket "$BUCKET_NAME" \
+    --key "${slug}/readme.html" \
+    --region "$AWS_REGION" \
+    --profile "$AWS_PROFILE" \
+    >/dev/null 2>&1; then
+    README_SLUGS+=("$slug")
+  fi
+done
+
+echo "==> Rendering root index from roster '$ROSTER_FILE'..."
+node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" render-index "$TEMPLATE_FILE" \
+  ${README_SLUGS[@]+"${README_SLUGS[@]}"} >"$INDEX_FILE"
+
 if [[ "$ACTION_MODE" == "dry-run" ]]; then
   cat <<EOF
 
@@ -131,6 +148,7 @@ DRY RUN — Root Index Deployment
 Template:                    ${TEMPLATE_FILE}
 Roster:                      ${ROSTER_FILE}
 Listed Projects:             ${PROJECT_SLUGS}
+Projects with a README:      ${README_SLUGS[*]+${README_SLUGS[*]}}
 S3 Destination:              s3://${BUCKET_NAME}/index.html
 CloudFront Distribution ID:  ${DISTRIBUTION_ID}
 Live Root URL:               ${BASE_URL}/

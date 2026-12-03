@@ -77,6 +77,27 @@ To preview the page without uploading it:
 node infra/scripts/roster.mjs infra/students.local.json render-index infra/site/index.html > /tmp/index.html
 ```
 
+## README pages
+
+The deploy workflow publishes each student's `projects/final/README.md` as `/<slug>/readme.html`.
+The directory page links a README only when that file is in the bucket, and it only checks when
+`deploy-root-index.sh` runs. Rerun it after students deploy (for example, after the Milestone 4
+deadline) so new READMEs show up:
+
+```bash
+./infra/scripts/deploy-root-index.sh --deploy
+```
+
+The dry run lists which projects have a README. A student's repo only publishes one once it has the
+current `.github/workflows/deploy-final.yml` and `scripts/render-readme.mjs` from the course
+template.
+
+To preview the page with README links, list the slugs after the template:
+
+```bash
+node infra/scripts/roster.mjs infra/students.local.json render-index infra/site/index.html jdoe > /tmp/index.html
+```
+
 ## Rotating a key
 
 ```bash
