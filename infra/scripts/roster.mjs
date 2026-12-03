@@ -8,10 +8,10 @@
 //   node roster.mjs <roster.json> validate
 //   node roster.mjs <roster.json> slugs
 //   node roster.mjs <roster.json> get <slug> <field>
-//   node roster.mjs <roster.json> render-index <template.html> [<slug-with-readme> ...]
+//   node roster.mjs <roster.json> render-index <template.html>
 //
-// render-index links each project's README page (/<slug>/readme.html) only for the slugs listed
-// after the template, so the directory never links to a README that hasn't been deployed.
+// render-index links every project's README page (/<slug>/readme.html). A student who hasn't
+// deployed one yet gets S3's AccessDenied page there instead.
 //
 // Roster format (see infra/students.example.json):
 //   [{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-js", "title": "Weather Dashboard" }]
@@ -99,7 +99,7 @@ function escapeHtml(text) {
     .replaceAll("'", '&#39;')
 }
 
-function renderIndex(roster, templatePath, readmeSlugs) {
+function renderIndex(roster, templatePath) {
   const template = readFileSync(templatePath, 'utf8')
   const markerLine = template
     .split('\n')
@@ -118,11 +118,7 @@ function renderIndex(roster, templatePath, readmeSlugs) {
         `    <span class="project-title">${escapeHtml(student.title)}</span>`,
         `    <code class="project-slug">/${student.slug}</code>`,
         '  </a>',
-        ...(readmeSlugs.has(student.slug)
-          ? [
-              `  <a class="readme-link" href="/${student.slug}/readme.html">README</a>`,
-            ]
-          : []),
+        `  <a class="readme-link" href="/${student.slug}/readme.html">README</a>`,
         '</li>',
       ]
         .map((line) => indent + line)
@@ -170,7 +166,7 @@ switch (command) {
     if (!args[0]) {
       fail('render-index requires a template path.')
     }
-    process.stdout.write(renderIndex(roster, args[0], new Set(args.slice(1))))
+    process.stdout.write(renderIndex(roster, args[0]))
     break
   default:
     fail(`Unknown command '${command}'.`)
