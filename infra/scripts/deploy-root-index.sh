@@ -95,7 +95,9 @@ fi
 INDEX_FILE="$(mktemp "${TMPDIR:-/tmp}/cis133js-root-index.XXXXXX")"
 trap 'rm -f "$INDEX_FILE"' EXIT
 
+echo "==> Rendering root index from roster '$ROSTER_FILE'..."
 node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" validate
+node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" render-index "$TEMPLATE_FILE" >"$INDEX_FILE"
 PROJECT_SLUGS="$(node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" slugs | tr '\n' ' ')"
 
 echo "==> Querying CloudFormation stack '$STACK_NAME' (profile: $AWS_PROFILE)..."
@@ -119,9 +121,6 @@ get_output() {
 BUCKET_NAME="$(get_output BucketName)"
 DISTRIBUTION_ID="$(get_output DistributionId)"
 BASE_URL="$(get_output BaseUrl)"
-
-echo "==> Rendering root index from roster '$ROSTER_FILE'..."
-node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" render-index "$TEMPLATE_FILE" >"$INDEX_FILE"
 
 if [[ "$ACTION_MODE" == "dry-run" ]]; then
   cat <<EOF
