@@ -31,26 +31,33 @@ Before drafting your proposal, review the core requirements that your finished a
 satisfy by Week 12:
 
 - **Vanilla JavaScript**: Built using modern vanilla JavaScript and the course starter kit (Vite +
-  Vitest). No front-end frameworks (React, Vue, Angular, Svelte, etc.). You are, however, permitted
-  to import software dependencies that might serve a particular need.
+  Vitest). No UI frameworks (React, Vue, Angular, Svelte, etc.). Small utility libraries for other
+  jobs, such as a client-side router, are fine, but rendering the DOM and handling user interactions
+  must be your own vanilla JS.
 - **ES Modules**: At least **four (4) separate ES modules** (`import`/`export`) demonstrating a
   clean separation of concerns (for example: API client, state/data management, DOM rendering, and
   user interaction handlers).
 - **ES6 Class**: At least **one (1) ES6 `class`** modeling a key entity or stateful service in your
   application.
 - **Public API Integration**: Consumes at least one real, public Application Programming Interface
-  (API) via asynchronous `fetch()`, handling error states and response parsing safely. The app must
-  account for loading in some way, so the user isn't confused by a pending request and overlapping
-  requests can't race (for example, ignore new input while a request is loading).
+  (API) via `fetch()` that works directly from the browser (open CORS). Check `response.ok` before
+  parsing the response, and handle failures with `try/catch`.
+- **Loading, Empty, and Error States**: The app must account for loading in some way, so the user
+  isn't confused by a pending request and overlapping requests can't race (for example, ignore new
+  input while a request is loading). Empty results and errors each get a clear message in the page.
 - **Interactive UI**: An event-driven interface featuring at least **three (3) distinct user
   interactions** (such as live search filtering, category dropdowns, favorites toggling, sorting,
   modal detail popups, or pagination).
-- **Accessibility & UX**: An attractive, responsive, and accessible layout (semantic HTML, proper
-  ARIA attributes, keyboard navigability, clear contrast).
-- **Unit Testing**: Thorough automated tests written with **Vitest** covering all non-DOM business
-  logic, data transformations, and class methods.
-- **Deployment**: Deployed and publicly accessible. Instructor will supply simple instructions for
-  accomplishing the public deployment of your project
+- **Unit Testing**: Automated tests written with **Vitest** covering your non-DOM business logic,
+  data transformations, and class methods. Tests stub `fetch` rather than calling the live API.
+- **Build Checks**: `npm run check` (lint, format check, tests, and build) passes cleanly.
+- **Deployment**: Deployed to the course CloudFront hosting by a GitHub Actions workflow that I
+  provide. You'll get instructions for setting it up later in the term.
+- **README**: By the end of the term, `projects/final/README.md` (which starts as this proposal)
+  describes what you actually built.
+
+The full final requirements and rubric are in
+[Final Project Milestone 4: Final Submission](../week12/week12-assignment-final-project.md).
 
 ---
 

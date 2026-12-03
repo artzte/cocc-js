@@ -85,25 +85,34 @@ outcomes defined in the COCC course catalog:
 
 ### Final Project Technical Requirements Checklist
 
-When your project is evaluated during Finals Week (Milestone 4), it will be assessed against these
-rigorous criteria:
+During Finals Week (Milestone 4), I'll review your project against this checklist. The full
+requirements and rubric are in
+[Final Project Milestone 4: Final Submission](../week12/week12-assignment-final-project.md).
 
-- [ ] **Pure Vanilla JavaScript**: Zero UI frameworks (no React, Vue, Svelte, or Angular).
-- [ ] **ES Modules (≥4 Modules)**: Clean separation of concerns (e.g., API client, state model, DOM
-      view, controller).
-- [ ] **ES6 Class (≥1 Class)**: Meaningful object-oriented encapsulation modeling an application
-      entity or service.
-- [ ] **Public API Consumption**: At least one live asynchronous `fetch` integration with robust
-      `res.ok` validation, error handling, and loading state indicators.
-- [ ] **Event-Driven Interactions (≥3 Distinct Interactions)**: Live search, category filters,
-      modals, sorting, or persistent favorites.
-- [ ] **Automated Testing Suite**: Passing Vitest unit tests verifying non-DOM business logic and
-      data transformations.
-- [ ] **Public Deployment**: Live preview hosted on AWS with zero build errors. (Instructor will
-      supply the dev-ops workflow for this; you'll probably just need to add a security key,
-      provided by the instructor, to your repo settings)
-- [ ] **Instructor PR Approval**: Initial pull request opened by Monday, 12/7 with instructor tagged
-      as reviewer, preview app running, review comments addressed, and PR approved by Friday, 12/11.
+- [ ] **Vanilla JavaScript**: No UI frameworks (React, Vue, Svelte, Angular, etc.). Small utility
+      libraries for other jobs, such as a client-side router, are fine, but rendering the DOM and
+      handling user interactions must be your own vanilla JS.
+- [ ] **ES Modules (≥4 Modules)**: Clear separation of concerns (for example: API client, data
+      model, rendering, and app/event wiring), with no leaking globals.
+- [ ] **ES6 Class (≥1 Class)**: A class modeling a meaningful entity or stateful service in your
+      app.
+- [ ] **Public API via `fetch`**: At least one `fetch` call to a real public API, checking
+      `response.ok` and handling failures with `try/catch`.
+- [ ] **Event-Driven UI (≥3 Distinct Interactions)**: For example, submitting a search, filtering or
+      sorting results, opening an item's details, or toggling favorites.
+- [ ] **Loading, Empty, and Error States**: Loading is accounted for in some way, so a pending
+      request isn't confusing and overlapping requests can't race. Empty results and errors each get
+      a clear message in the DOM.
+- [ ] **Vitest Unit Tests**: Tests cover your non-DOM logic, with `fetch` stubbed so they never call
+      the live API.
+- [ ] **Build Checks**: `npm run check` (lint, format check, tests, and build) passes cleanly.
+- [ ] **Live Deployment**: The GitHub Actions workflow I provide deploys your app to the course
+      CloudFront hosting at `https://d2zap10oyizxcd.cloudfront.net/<your-last-name>`.
+- [ ] **Updated README**: `projects/final/README.md` describes what you actually built, with a short
+      note on anything you changed from your proposal and design document.
+- [ ] **Instructor PR Approval**: Initial pull request opened by Monday, 12/7 with me tagged as
+      reviewer and your app running live, review comments addressed, and PR approved by Friday,
+      12/11.
 
 ---
 
